@@ -2,6 +2,9 @@
   "name": "scholarship-website",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "26.x"
+  },
   "dependencies": {
     "@react-three/drei": "^9.116.3",
     "@react-three/fiber": "^8.17.10",
