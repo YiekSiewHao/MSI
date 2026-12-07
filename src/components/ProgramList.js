@@ -9,7 +9,7 @@ import summaryImage from '../assets/summary.jpg';
 
 /* Styled Components */
 const ListContainer = styled.div`
-font-family: 'Poppins', sans-serif;
+font-family: var(--font-sans);
   padding: 20px;
   max-width: 1400px;
   margin: 0 auto;
@@ -17,7 +17,7 @@ font-family: 'Poppins', sans-serif;
 `;
 
 const Title = styled.h1`
-font-family: 'Poppins', sans-serif;
+font-family: var(--font-sans);
   font-size: 32px;
   color: #007BFF;
   text-align: center;
@@ -57,7 +57,7 @@ const FilterButton = styled.button`
   background-color: ${(props) => (props.active ? '#007BFF' : '#f1f1f1')};
   color: ${(props) => (props.active ? '#ffffff' : '#333')};
   border: none; border-radius: 25px; padding: 10px 20px; cursor: pointer;
-  transition: background-color 0.3s; font-size: 16px; font-family: 'Poppins', sans-serif;
+  transition: background-color 0.3s; font-size: 16px; font-family: var(--font-sans);
   box-shadow: ${(props) => (props.active ? '0 4px 12px rgba(0, 123, 255, 0.4)' : 'none')};
   white-space: nowrap;
   &:hover { background-color: ${(props) => (props.active ? '#0056b3' : '#e0e0e0')}; }

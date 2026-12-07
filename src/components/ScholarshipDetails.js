@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import styled, { css } from "styled-components";
 import scholarships from "../scholarships.json";
-import { ArrowBack, ArrowUpward, ArrowForward } from "@mui/icons-material";
+import { ArrowBack, ArrowUpward, ArrowForward } from './icons';
 import { FaInstagram } from "react-icons/fa"; // Import Instagram icon
 
 // Styled Components
@@ -109,7 +109,7 @@ const QuickListContainer = styled.div`
 `;
 
 const QuickListItem = styled.button`
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-sans);
   background-color: #4a90e2;
   color: white;
   border: none;
@@ -212,7 +212,7 @@ const Section = styled.div`
   p,
   ul,
   li {
-    font-family: "Poppins", sans-serif;
+    font-family: var(--font-sans);
     font-size: 16px;
     color: #555;
     line-height: 1.6;

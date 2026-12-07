@@ -4,11 +4,11 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import styled, { css } from 'styled-components';
 import programsData from '../programs.json';
-import { ArrowBack, ArrowUpward } from '@mui/icons-material';
+import { ArrowBack, ArrowUpward } from './icons';
 
 // --- Styled Components ---
 const DetailsContainer = styled.div`
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-sans);
   padding: 40px 10px; max-width: 1100px; margin: 0 auto; box-sizing: border-box;
   @media (max-width: 768px) { padding: 20px 10px; }
 `;
@@ -28,7 +28,7 @@ const QuickListContainer = styled.div`
 `;
 
 const QuickListItem = styled.button`
-  font-family: 'Poppins', sans-serif; background-color: #4a90e2; color: white;
+  font-family: var(--font-sans); background-color: #4a90e2; color: white;
   border: none; padding: 10px 18px; border-radius: 20px; font-size: 14px;
   cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   white-space: nowrap;
@@ -68,7 +68,7 @@ const Section = styled.div`
     font-size: 18px; color: #0056b3; margin-top: 15px; margin-bottom: 8px;
     font-weight: bold;
   }
-  p, ul, li { font-family: 'Poppins', sans-serif; font-size: 16px; color: #555; line-height: 1.6; }
+  p, ul, li { font-family: var(--font-sans); font-size: 16px; color: #555; line-height: 1.6; }
   ul { list-style-type: disc; padding-left: 20px; margin-top: 5px; }
   li { margin-bottom: 8px; }
   /* Specific styling for nested lists within the object rendering part */

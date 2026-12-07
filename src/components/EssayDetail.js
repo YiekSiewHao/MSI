@@ -3,7 +3,7 @@
 import React, { useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import styled from "styled-components";
-import { ArrowBack } from "@mui/icons-material";
+import { ArrowBack } from './icons';
 import essays from "../essays.json";
 
 /* Styled Components */

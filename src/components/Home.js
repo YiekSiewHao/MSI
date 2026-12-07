@@ -2,8 +2,6 @@
 
 import React, { useEffect, useState, Suspense, lazy } from 'react';
 import styled, { keyframes } from 'styled-components';
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Stars } from '@react-three/drei';
 
 // Animation Keyframes for Fade-In Effect
 const fadeIn = keyframes`
@@ -47,11 +45,13 @@ const CenteredContent = styled.div`
 `;
 
 const HomeTitle = styled.h1`
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-sans);
   font-size: 80px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   color: #fff; /* Bright white text */
   margin-bottom: 20px;
-  font-style: italic;
   text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8); /* Darker box shadow for contrast */
   transition: transform 0.3s ease;
   opacity: 0; /* Start hidden */
@@ -76,7 +76,7 @@ const HomeTitle = styled.h1`
 `;
 
 const HomeDescription = styled.p`
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-sans);
   font-size: 24px;
   line-height: 1.5;
   color: #fff; /* Bright white for readability */
@@ -99,18 +99,8 @@ const HomeDescription = styled.p`
   }
 `;
 
-// Lazy load the RotatingEarth component
-const RotatingEarth = lazy(() => import('./RotatingEarth'));
-
-// Styled Canvas for 3D Scene
-const CloudScene = styled(Canvas)`
-  position: absolute !important;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-`;
+// The 3D scene (three.js) is loaded as a separate chunk
+const HeroScene = lazy(() => import('./HeroScene'));
 
 // Debounce function to limit the rate at which a function can fire.
 const debounce = (func, wait) => {
@@ -164,40 +154,12 @@ const Home = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  // Determine Earth model properties based on screen size
-  const earthScale = isLaptopWidth ? 0.017 : 0.025; // Slightly larger on mobile
-  const earthPosition = isLaptopWidth ? [0, -1, -8] : [0, -1.5, -6];
-
   return (
     <FullWidthContainer>
       {/* 3D Scene */}
-      <CloudScene camera={{ position: [0, 0, 15], fov: 50 }}>
-        {/* Lighting */}
-        <ambientLight intensity={0.5} />
-        <directionalLight position={[10, 10, 10]} intensity={1} />
-
-        {/* Stars in the background */}
-        <Stars
-          radius={100}
-          depth={50}
-          count={5000}
-          factor={4}
-          saturation={0}
-          fade
-        />
-
-        {/* Conditionally Render RotatingEarth on All Devices after delay */}
-        {showEarth && (
-          <Suspense fallback={null}>
-            <RotatingEarth position={earthPosition} scale={earthScale} />
-          </Suspense>
-        )}
-
-        {/* Only render OrbitControls if screen is wider than 1200px */}
-        {isLaptopWidth && showEarth && (
-          <OrbitControls enableZoom={false} autoRotate={false} />
-        )}
-      </CloudScene>
+      <Suspense fallback={null}>
+        <HeroScene showEarth={showEarth} isLaptopWidth={isLaptopWidth} />
+      </Suspense>
 
       {/* Text Content */}
       <CenteredContent>

@@ -76,7 +76,7 @@ const FilterButton = styled.button`
   cursor: pointer;
   transition: background-color 0.3s;
   font-size: 16px;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-sans);
   box-shadow: ${(props) => (props.active ? '0 4px 12px rgba(0, 123, 255, 0.4)' : 'none')};
   white-space: nowrap; /* Prevent text from wrapping */
 

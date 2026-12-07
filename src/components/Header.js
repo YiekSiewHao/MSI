@@ -19,8 +19,9 @@ const HeaderContent = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
+  gap: 24px;
 `;
 
 const LogoContainer = styled.div`
@@ -28,6 +29,7 @@ const LogoContainer = styled.div`
   align-items: center;
   gap: 10px;
   padding-right: 5px;
+  flex-shrink: 0;
 
   @media (max-width: 768px) {
     padding-right: 3px;
@@ -64,10 +66,13 @@ const Logo = styled.img`
 // UPDATED: Title font sizes have been reduced
 const TitleLink = styled(Link)`
   color: white;
-  font-family: 'Poppins', sans-serif;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
   text-transform: uppercase;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   transition: color 0.3s ease;
 
@@ -82,12 +87,16 @@ const TitleLink = styled(Link)`
   }
 
   @media (min-width: 768px) {
-    font-size: 22px; /* Was 26px */
+    font-size: 20px;
+  }
+
+  @media (min-width: 1101px) and (max-width: 1280px) {
+    font-size: 17px;
   }
 `;
 
 const Nav = styled.nav`
-  @media (max-width: 992px) { /* Changed breakpoint for more space */
+  @media (max-width: 1100px) { /* Switch to hamburger before nav items get squeezed */
     display: none;
   }
 `;
@@ -100,14 +109,28 @@ const NavList = styled.ul`
 `;
 
 const NavItem = styled.li`
-  margin-left: 20px;
+  margin-left: 22px;
+
+  &:first-child {
+    margin-left: 0;
+  }
+
+  @media (max-width: 1280px) {
+    margin-left: 16px;
+  }
 `;
 
 const NavLink = styled.a`
   color: white;
   text-decoration: none;
-  font-family: 'Poppins', sans-serif;
-  font-size: 16px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  @media (max-width: 1280px) {
+    font-size: 14px;
+  }
   transition: color 0.3s ease;
   cursor: pointer;
 
@@ -121,11 +144,11 @@ const MenuButton = styled.button`
   background: none;
   border: none;
   color: white;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-sans);
   font-size: 28px;
   cursor: pointer;
 
-  @media (max-width: 992px) { /* Changed breakpoint for more space */
+  @media (max-width: 1100px) {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -158,7 +181,7 @@ const MobileNavLink = styled.a`
   padding: 15px 0;
   color: white;
   text-decoration: none;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-sans);
   font-size: 18px;
   transition: background-color 0.3s ease;
 

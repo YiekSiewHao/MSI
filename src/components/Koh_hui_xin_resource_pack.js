@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import styled, { css, keyframes } from 'styled-components';
-import { ArrowBack } from '@mui/icons-material';
+import { ArrowBack } from './icons';
 import { FaFileDownload, FaFileAlt } from 'react-icons/fa'; // Optional: Additional icons
 
 /* Keyframe Animations */
@@ -61,7 +61,7 @@ const BackButton = styled.button`
   border: none;
   padding: 8px 12px;
   border-radius: 5px;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-sans);
   font-size: 16px;
   cursor: pointer;
   margin-bottom: 20px;
@@ -85,7 +85,7 @@ const BackButton = styled.button`
 
 // Title
 const Title = styled.h1`
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-sans);
   font-size: 36px;
   color: #2c3e50;
   text-align: center;
@@ -122,7 +122,7 @@ const TabButton = styled.button`
   transition: background-color 0.3s;
   font-size: 16px;
   min-width: 150px;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-sans);
 
   &:hover {
     background-color: #007bff;
@@ -155,7 +155,7 @@ const Section = styled.div`
   h2,
   h3,
   h4 {
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-sans);
     font-size: 24px;
     color: #007bff;
     margin-bottom: 15px;
@@ -169,7 +169,7 @@ const Section = styled.div`
 
   p {
     font-size: 18px;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-sans);
     color: #333;
     line-height: 1.8;
     margin-bottom: 15px;
@@ -185,7 +185,7 @@ const Section = styled.div`
 
     li {
       margin-bottom: 10px;
-      font-family: 'Poppins', sans-serif;
+      font-family: var(--font-sans);
       font-size: 18px;
       line-height: 1.6;
       color: #333;
@@ -207,7 +207,7 @@ const DownloadLink = styled.a`
   text-decoration: none;
   padding: 12px 20px;
   border-radius: 8px;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-sans);
   font-size: 18px;
   font-weight: bold;
   transition: background-color 0.3s ease;

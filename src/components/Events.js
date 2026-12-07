@@ -20,9 +20,9 @@ const allEventsData = [
     title: "Physical & Online Events",
     events: [
       { id: 1, image: "/assets/events_images/PhysicalOnline/chs/chsgroupphoto.jpg", text: "Catholic High School, Petaling Jaya" },
-      { id: 2, image: "/assets/events_images/PhysicalOnline/SHS/SHS_Photo.jpg", text: "SMK Sacred Heart, Sarawak" },
+      { id: 2, image: "/assets/events_images/PhysicalOnline/SHS/SHS_Photo.JPG", text: "SMK Sacred Heart, Sarawak" },
       { id: 3, image: "/assets/events_images/PhysicalOnline/Puteri/Puteri_Photo.jpg", text: "SMK Seri Puteri, Perak" },
-      { id: 4, image: "/assets/events_images/PhysicalOnline/EC/EC_Photo.jpg", text: "English College Johor Bahru" },
+      { id: 4, image: "/assets/events_images/PhysicalOnline/EC/EC_Photo.JPG", text: "English College Johor Bahru" },
       { id: 5, image: "/assets/events_images/PhysicalOnline/MSIxPuGongYing/MSIxPugongying.jpg", text: "MSI x 蒲公英 x 青团运 x 雪隆张氏工会" },
       { id: 6, image: "/assets/events_images/PhysicalOnline/National_Scholarship_Talk/National_Talk.jpg", text: "National Educational Pathways & Scholarship Talk" },
       { id: 19, image: "/assets/events_images/PhysicalOnline/SMKBintulu/SMKbintulu.jpg", text: "A+ Tutorial Class, Sarawak" },
@@ -35,9 +35,9 @@ const allEventsData = [
       { id: 7, image: "/assets/events_images/Community/Redcrescent1.jpg", text: "Give Hope Now" },
       { id: 8, image: "/assets/events_images/Community/Redcrescent2.jpg", text: "Hope for Sabah & Sarawak" },
       { id: 9, image: "/assets/events_images/Community/Redcrescent3.jpg", text: "Rebuild with Generosity" },
-      { id: 10, image: "/assets/events_images/Community/Redcrescent4.png", text: "RM 1,354 Raised!" },
-      { id: 11, image: "/assets/events_images/Community/Redcrescent5.png", text: "Why Donate?" },
-      { id: 12, image: "/assets/events_images/Community/Redcrescent6.png", text: "Impact of Donation" },
+      { id: 10, image: "/assets/events_images/Community/Redcrescent4.jpg", text: "RM 1,354 Raised!" },
+      { id: 11, image: "/assets/events_images/Community/Redcrescent5.jpg", text: "Why Donate?" },
+      { id: 12, image: "/assets/events_images/Community/Redcrescent6.jpg", text: "Impact of Donation" },
     ]
   },
 ];
@@ -253,7 +253,6 @@ const Events = () => {
 
   return (
     <EventsWrapper>
-      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;800&display=swap" rel="stylesheet"/>
       <motion.div whileInView={{opacity:1,y:0}} initial={{opacity:0,y:50}} viewport={{once:!0}} transition={{duration:.8,ease:"easeOut"}}>
         <EventsHeader>Photo Gallery</EventsHeader>
         <SubHeader>A visual timeline of our key moments, events, and collaborations that have shaped our mission.</SubHeader>

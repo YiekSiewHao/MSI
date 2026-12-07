@@ -7,10 +7,8 @@ import { FaFileAlt, FaChartBar, FaEnvelope, FaClipboardList } from 'react-icons/
 
 // Global Font Import
 const GlobalStyle = createGlobalStyle`
-  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
-
   body {
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-sans);
     margin: 0;
     padding: 0;
   }
@@ -19,7 +17,7 @@ const GlobalStyle = createGlobalStyle`
 /* Styled Components */
 
 const ShortcutContainer = styled.div`
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-sans);
   padding: 60px 20px;
   max-width: 1500px;
   margin: 0 auto;
@@ -40,7 +38,7 @@ const ShortcutContainer = styled.div`
 
 // Heading for the Shortcut component
 const Heading = styled.h2`
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-sans);
   font-size: 36px;
   color: #2c3e50;
   margin: 0 0 10px 0;
@@ -57,7 +55,7 @@ const Heading = styled.h2`
 
 // Description under the Heading
 const HeadingDescription = styled.p`
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-sans);
   font-size: 18px;
   color: #7f8c8d;
   margin-bottom: 30px;
@@ -75,7 +73,7 @@ const HeadingDescription = styled.p`
 
 // Container for the four cards
 const CardsContainer = styled.div`
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-sans);
   display: flex;
   justify-content: center;
   gap: 40px;
@@ -100,7 +98,7 @@ const CardsContainer = styled.div`
 
 // Individual Card styled as a Button
 const Card = styled.button`
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-sans);
   background-color: #ffffff;
   border: 1px solid #ddd;
   border-radius: 15px;

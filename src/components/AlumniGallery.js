@@ -22,7 +22,7 @@ const AlumniGallery = () => {
   );
 
     return (
-    <div style={{ padding: '80px 20px', maxWidth: '1200px', margin: '0 auto', fontFamily: 'sans-serif' }}>
+    <div style={{ padding: '80px 20px', maxWidth: '1200px', margin: '0 auto', fontFamily: 'var(--font-sans)' }}>
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
         <h1 style={{ fontSize: '2.5rem', color: '#1a202c' }}>Scholarship Alumni Gallery</h1>
         <p style={{ color: '#4a5568' }}>Connect with seniors who have walked the path before you.</p>

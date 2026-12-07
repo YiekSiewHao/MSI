@@ -204,13 +204,13 @@ const FilterBox = styled.div`
   flex-wrap: wrap;
   justify-content: center;
   margin-bottom: 20px;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-sans);
 `;
 
 const FilterButton = styled.button`
   background-color: ${(props) => (props.active ? '#007bff' : '#f1f1f1')};
   color: ${(props) => (props.active ? '#fff' : '#333')};
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-sans);
   border: none;
   border-radius: 20px;
   padding: 10px 20px;

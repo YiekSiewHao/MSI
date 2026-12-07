@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState, useEffect, Suspense, lazy } from "react";
 import { createGlobalStyle } from "styled-components";
 import { Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header";
@@ -6,23 +6,25 @@ import Footer from "./components/Footer";
 import Home from "./components/Home";
 import ScholarshipList from "./components/ScholarshipList";
 import ProgramList from "./components/ProgramList";
-import ProgramDetails from "./components/ProgramDetails";
-import ScholarshipDetails from "./components/ScholarshipDetails";
 import Shortcut from "./components/Shortcut";
-import Preparation from "./components/Preparation";
-import About from "./components/About";
 import Contact from "./components/Contact";
-import ScholarsStory from "./components/ScholarsStory";
-import EssayDetail from "./components/EssayDetail";
 import Wishes from "./components/Wishes";
 import Stats from "./components/Stats"; 
 import Events from "./components/Events";
-import Koh_hui_xin_resource_pack from "./components/Koh_hui_xin_resource_pack";
 import "./App.css";
-import AlumniGallery from './components/AlumniGallery';
+
+// Standalone pages are loaded on demand so the homepage downloads less JavaScript
+const ProgramDetails = lazy(() => import("./components/ProgramDetails"));
+const ScholarshipDetails = lazy(() => import("./components/ScholarshipDetails"));
+const Preparation = lazy(() => import("./components/Preparation"));
+const About = lazy(() => import("./components/About"));
+const ScholarsStory = lazy(() => import("./components/ScholarsStory"));
+const EssayDetail = lazy(() => import("./components/EssayDetail"));
+const Koh_hui_xin_resource_pack = lazy(() => import("./components/Koh_hui_xin_resource_pack"));
+const AlumniGallery = lazy(() => import("./components/AlumniGallery"));
 
 const GlobalStyle = createGlobalStyle`
-  body { margin: 0; font-family: sans-serif; }
+  body { margin: 0; font-family: var(--font-sans); }
   * { box-sizing: border-box; }
 `;
 
@@ -81,6 +83,7 @@ const App = () => {
         onEventsClick={() => scrollToSection(eventsRef)}
       />
       <main style={{ minHeight: 'calc(100vh - 160px)' }}>
+        <Suspense fallback={null}>
         <Routes>
           <Route
             path="/"
@@ -111,6 +114,7 @@ const App = () => {
           <Route path="/program-detail/:programName" element={<ProgramDetails />} />
           <Route path="/alumni" element={<AlumniGallery />} />
         </Routes>
+        </Suspense>
       </main>
       <Footer />
     </>

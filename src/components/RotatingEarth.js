@@ -2,16 +2,12 @@
 
 import React, { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { useGLTF, useAnimations } from '@react-three/drei';
-import { DRACOLoader } from 'three-stdlib';
+import { useGLTF } from '@react-three/drei';
 
 const RotatingEarth = ({ position, scale }) => {
   const group = useRef();
-  const { scene, animations } = useGLTF('/assets/little_planet_earth.glb', true, undefined, (loader) => {
-    const dracoLoader = new DRACOLoader();
-    dracoLoader.setDecoderPath('/draco/'); // Path to your DRACO decoder
-    loader.setDRACOLoader(dracoLoader);
-  });
+  // Model textures are WebP-compressed (no Draco geometry compression, so no decoder needed)
+  const { scene } = useGLTF('/assets/little_planet_earth.glb');
 
   useFrame(({ clock }) => {
     if (group.current) {
